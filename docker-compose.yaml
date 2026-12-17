@@ -1,0 +1,74 @@
+services:
+  postgres:
+    image: pgvector/pgvector:0.7.4-pg16
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-nimbus}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-nimbus}
+      POSTGRES_DB: ${POSTGRES_DB:-nimbus_support}
+    ports:
+      - "${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - nimbus_data:/var/lib/postgresql/data
+    healthcheck:
+      test:
+        [
+          "CMD-SHELL",
+          "pg_isready -U ${POSTGRES_USER:-nimbus} -d ${POSTGRES_DB:-nimbus_support}",
+        ]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+    restart: unless-stopped
+
+  domain:
+    build: .
+    command: uvicorn nimbus.api.domain:app --host 0.0.0.0 --port ${DOMAIN_PORT:-8001}
+    env_file: .env
+    ports:
+      - "${DOMAIN_PORT:-8001}:${DOMAIN_PORT:-8001}"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    healthcheck:
+      test:
+        [
+          "CMD-SHELL",
+          'python -c ''import urllib.request; urllib.request.urlopen("http://localhost:${DOMAIN_PORT:-8001}/health")''',
+        ]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+    restart: unless-stopped
+
+  agent:
+    build: .
+    command: uvicorn nimbus.api.agent:app --host 0.0.0.0 --port ${AGENT_PORT:-8000}
+    env_file: .env
+    environment:
+      CONFIG: ${CONFIG:-baseline}
+      FASTEMBED_CACHE_PATH: /root/.cache/fastembed
+    ports:
+      - "${AGENT_PORT:-8000}:${AGENT_PORT:-8000}"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      domain:
+        condition: service_healthy
+    healthcheck:
+      test:
+        [
+          "CMD-SHELL",
+          'python -c ''import urllib.request; urllib.request.urlopen("http://localhost:${AGENT_PORT:-8000}/health")''',
+        ]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+      start_period: 300s
+    volumes:
+      - model_cache:/root/.cache/fastembed
+      - ./results:/app/results
+    restart: unless-stopped
+
+volumes:
+  nimbus_data:
+  model_cache:
