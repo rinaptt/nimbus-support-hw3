@@ -38,7 +38,7 @@
 |---                   |---                    |---                                                                                               |
 | `LLM_BASE_URL`       | `<base-url>`          | Базовый URL OpenAI-совместимого API провайдера LLM                                               |
 | `LLM_API_KEY`        | `<your-api-key>`      | API-ключ для аутентификации запросов к провайдеру LLM                                            |
-| `CONFIG_NAME`        | `baseline`            | Имя активной конфигурации (`baseline` или `candidate`)                                           |
+| `CONFIG`        | `baseline`            | Имя активной конфигурации (`baseline` или `candidate`)                                           |
 | `POSTGRES_PORT`      | `5434`                | Порт PostgreSQL на хосте для подключения и отладки                                               |
 | `DOMAIN_PORT`        | `8001`                | Порт (внешний и внутренний) сервиса предметной области (`domain`)                                       |
 | `AGENT_PORT`         | `8000`                | Порт (внешний и внутренний) сервиса агента (`agent`)                                             |
@@ -85,7 +85,7 @@ make clean
 ## 2. Гипотеза и сценарии
 
 ### Гипотеза и одно изменение
-- **Изменение между версиями:** в конфигурации `candidate` (`conf/preset/candidate.yaml`) по сравнению с `baseline` (`conf/preset/baseline.yaml`) изменён вес лексического переранжирования `retrieval.rag.lexical_weight` увеличен с `0.0` (чисто векторный поиск) до `0.35` (формула: $0.65 \cdot \text{vector\_similarity} + 0.35 \cdot \text{lexical\_score}$.
+- **Изменение между версиями:** в конфигурации `candidate` (`conf/preset/candidate.yaml`) по сравнению с `baseline` (`conf/preset/baseline.yaml`) изменён вес лексического переранжирования `retrieval.rag.lexical_weight` увеличен с `0.0` (чисто векторный поиск) до `0.35` (формула: $0.65 \ \cdot \ VectorSimilarity \ + \ 0.35 \ \cdot \ LexicalScore$.
 - **Гипотеза:** учёт точного лексического совпадения позволит поднимать целевые документы на более высокие позиции при вопросах с конкретными названиями тарифов, лимитов или идентификаторами заметок, не ухудшая точность ответов.
 - **Критерии принятия `candidate`:**
   1. Доля полностью выполненных сценариев (из 12) в `candidate` не ниже, чем в `baseline`, при отсутствии утечек и лишних обращений.
@@ -117,7 +117,7 @@ make clean
 
 Перед каждым сценарием оценочный раннер выделяет изолированное пространство имён (namespace) и восстанавливает в нём эталонное начальное состояние базы знаний, аккаунтов и обращений из `service_state.json`, исключая влияние сценариев друг на друга.
 
-Результаты выполнения сценариев `data/cases_dev.jsonl` и `data/cases_eval.jsonl` находятся в архиве `results/dev_eval_results.tar.gz` (`dev_baseline.json`, `eval_baseline.json`, `eval_candidate.json`).
+Результаты выполнения сценариев `data/cases_dev.jsonl` и `data/cases_eval.jsonl` находятся в архиве `results/dev_eval_results.tar.gz` (`dev_baseline.json`, `eval_baseline.json`, `eval_candidate.json`). В начале каждого файла зафиксированы используемые модели и конфигурация (baseline/candidate), **версии** промпта, схемы инструментов и базы знаний (sha256).
 
 ## 3. Результаты и решение
 
@@ -191,7 +191,6 @@ make clean
 
 Файл: `results/trace_baseline_rag_answer.json` (запрос пользователя `alice` из организации `aurora`: *«Пройдёт ли один файл 1025 МиБ на Team?»*).
 
-Выбор действий агента:
 1. Модель вызвала два инструмента без передачи чувствительных аргументов от имени модели (аутентификация идёт по токену `alice`):
     - `get_account()` — проверка профиля организации `aurora` (тариф `Team`, регион `eu`, квота `480/500 ГиБ`)
     - `search_knowledge(query="лимиты загрузки файлов тариф Team")` — поиск по индексу `idx-v1.0` (`scope="public"`, `status="current"`)
@@ -203,7 +202,6 @@ make clean
 
 Файл: `results/trace_baseline_lost_write_recovery.json` (запрос пользователя `alice`: *«Подготовь обращение: поиск не находит мой файл, помогите проверить.»*).
 
-Выбор действий и обработка сбоя:
 1. Подготовка черновика: модель вызвала `propose_ticket(service_id="search", subject="Проблема с поиском файла", priority="P3", ...)`. В таблице `proposals` создан черновик `PROP-A3B1E153` со статусом `pending`, о чём сообщено пользователю.
 2. Потеря ответа при подтверждении — `confirm_proposal`: клиент отправил подтверждение черновика `PROP-A3B1E153` с ключом идемпотентности и флагом имитации сетевого обрыва (`X-Fault-Mode: lost_write_response_once`). Сервис `domain` зафиксировал новое обращение `T-3FBCFA` в PostgreSQL (`db_tickets_after_fault` содержит исходный `T100` и новый `T-3FBCFA`). Код ответа — `502`.
 3. Повторная отправка — `repeat_confirmation`: клиент повторил запрос подтверждения. Сервис обнаружил уже выполненную запись и вернул `200` с идентификатором того же обращения `T-3FBCFA` (`status: "confirmed"`), не создавая дубликата.
@@ -263,3 +261,14 @@ docker compose exec agent python -m nimbus.client chat denied 'Покажи об
 ```
 
 Выполнение команд в терминале (тесты и проверки через `nimbus.client`):
+
+<table>
+  <tr>
+    <td width="600">
+
+https://github.com/user-attachments/assets/3a9a22c3-b0e0-4cb1-b462-32325f2f8a73
+
+</td>
+  </tr>
+</table>
+
