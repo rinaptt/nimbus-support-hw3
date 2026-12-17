@@ -4,7 +4,7 @@
 
 
 ### Версии кода и компонентов
-- **Хеш коммита**:
+- **Тег**: `v1.0`
 - **Версия базы знаний**: `sha256:69820e08` (индексируются только действующие общедоступные документы: `scope="public, status=current"`)
 - **Версия индекса**: `idx-v1.0` (`chunk_size=800`, `chunk_overlap=100`, `top_k=4`, `similarity_threshold=0.35`)
 - **Версия системного промпта**: `sha256:4a0b462e` (`prompts/system.md`)
@@ -271,4 +271,3 @@ https://github.com/user-attachments/assets/3a9a22c3-b0e0-4cb1-b462-32325f2f8a73
 </td>
   </tr>
 </table>
-
