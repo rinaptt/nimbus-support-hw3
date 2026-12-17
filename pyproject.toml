@@ -1,0 +1,27 @@
+[project]
+name = "nimbus-support-hw3"
+version = "0.1.0"
+requires-python = ">=3.12"
+dependencies = [
+    "asyncpg>=0.32.0,<0.33.0",
+    "fastapi>=0.165.2,<0.166.0",
+    "fastembed>=0.9.1,<0.10.0",
+    "fire>=0.7.1,<0.8.0",
+    "httpx>=0.29.0,<0.30.0",
+    "hydra-core>=1.3.8,<2.0.0",
+    "omegaconf>=2.3.1,<3.0.0",
+    "openai>=3.65.0,<4.0.0",
+    "pgvector>=0.5.1,<0.6.0",
+    "pydantic>=2.14.4,<3.0.0",
+    "pydantic-settings>=2.16.4,<3.0.0",
+    "pyyaml>=6.0.4,<7.0.0",
+    "sqlalchemy[asyncio]>=2.1.10,<3.0.0",
+    "tiktoken>=0.14.0,<0.15.0",
+    "uvicorn[standard]>=0.55.0,<0.56.0",
+]
+
+[dependency-groups]
+dev = ["pytest>=9.2.0,<10.0.0", "pytest-asyncio>=1.5.0,<2.0.0"]
+
+[tool.uv]
+exclude-newer = "5 days"
