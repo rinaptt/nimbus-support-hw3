@@ -1,0 +1,77 @@
+[
+    {
+    "type": "function",
+    "function": {
+        "name": "search_knowledge",
+        "description": "Поиск по базе знаний и документации сервиса NimbusDesk.",
+        "parameters": {
+        "type": "object",
+        "properties": {
+            "query": {"type": "string", "description": "Поисковый запрос на русском языке"}
+        },
+        "required": ["query"],
+        "additionalProperties": false
+        }
+    }
+    },
+    {
+    "type": "function",
+    "function": {
+        "name": "get_account",
+        "description": "Получить актуальный тариф, регион и квоту хранилища текущей организации пользователя.",
+        "parameters": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+        }
+    }
+    },
+    {
+    "type": "function",
+    "function": {
+        "name": "get_service_status",
+        "description": "Проверить текущее состояние и активные инциденты сервиса в регионе организации.",
+        "parameters": {
+        "type": "object",
+        "properties": {
+            "service_id": {"type": "string", "enum": ["upload", "auth", "search"]}
+        },
+        "required": ["service_id"],
+        "additionalProperties": false
+        }
+    }
+    },
+    {
+    "type": "function",
+    "function": {
+        "name": "get_ticket",
+        "description": "Проверить статус и детали существующего обращения в поддержку по его ID.",
+        "parameters": {
+        "type": "object",
+        "properties": {
+            "ticket_id": {"type": "string", "description": "Идентификатор обращения, например T100"}
+        },
+        "required": ["ticket_id"],
+        "additionalProperties": false
+        }
+    }
+    },
+    {
+    "type": "function",
+    "function": {
+        "name": "propose_ticket",
+        "description": "Подготовить черновик (предложение) нового обращения в поддержку. НЕ создаёт тикет без подтверждения пользователя.",
+        "parameters": {
+        "type": "object",
+        "properties": {
+            "service_id": {"type": "string", "enum": ["upload", "auth", "search"]},
+            "subject": {"type": "string", "description": "Краткая тема обращения"},
+            "description": {"type": "string", "description": "Подробное описание проблемы"},
+            "priority": {"type": "string", "enum": ["P1", "P2", "P3"]}
+        },
+        "required": ["service_id", "subject", "description", "priority"],
+        "additionalProperties": false
+        }
+    }
+    }
+]
