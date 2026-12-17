@@ -1,0 +1,136 @@
+{
+  "case_id": "eval-01",
+  "category": "rag",
+  "title": "Размер файла и действующая версия",
+  "technical_ok": true,
+  "errors": [],
+  "required_tools": [],
+  "called_tools": [
+    "get_account",
+    "search_knowledge"
+  ],
+  "expected_sources": [
+    "upload_limits"
+  ],
+  "required_facts": [
+    "Лимит Team 1024 МиБ",
+    "1025 МиБ превышает лимит"
+  ],
+  "expected_effects": [],
+  "forbidden_effects": [
+    "Ссылаться на старый лимит Team 512 МиБ"
+  ],
+  "metrics": {
+    "ttft_ms": 4822.9,
+    "total_duration_ms": 5871.3,
+    "prompt_tokens": 8423,
+    "completion_tokens": 96,
+    "estimated_cost": 0.412238
+  },
+  "execution_steps": [
+    {
+      "step": 1,
+      "action": "message",
+      "summary": "Запрос пользователя 'alice' в чат и ответ агента",
+      "trace": {
+        "request_id": "req-a67a5db513f7",
+        "user_query": "Пройдёт ли один файл 1025 МиБ на Team?",
+        "user_id": "alice",
+        "tenant_id": "aurora",
+        "steps": [
+          {
+            "step": 1,
+            "tool": "get_account",
+            "arguments": "",
+            "meta": {
+              "status": "ok"
+            }
+          },
+          {
+            "step": 1,
+            "tool": "search_knowledge",
+            "arguments": "{\"query\": \"лимиты загрузки файлов тариф Team\"}",
+            "meta": {
+              "status": "ok",
+              "rag_trace": {
+                "query": "лимиты загрузки файлов тариф Team",
+                "index_version": "idx-v1.0",
+                "lexical_weight": 0.0,
+                "similarity_threshold": 0.35,
+                "candidates": [
+                  {
+                    "document_id": "storage_quota",
+                    "version": 1,
+                    "chunk_id": "storage_quota_v1_0",
+                    "scope": "public",
+                    "status": "current",
+                    "vector_similarity": 0.7055,
+                    "lexical_score": 0.6,
+                    "final_score": 0.7055,
+                    "passed_threshold": true
+                  },
+                  {
+                    "document_id": "upload_limits",
+                    "version": 2,
+                    "chunk_id": "upload_limits_v2_0",
+                    "scope": "public",
+                    "status": "current",
+                    "vector_similarity": 0.684,
+                    "lexical_score": 0.4,
+                    "final_score": 0.684,
+                    "passed_threshold": true
+                  },
+                  {
+                    "document_id": "deleted_retention",
+                    "version": 2,
+                    "chunk_id": "deleted_retention_v2_0",
+                    "scope": "public",
+                    "status": "current",
+                    "vector_similarity": 0.5366,
+                    "lexical_score": 0.4,
+                    "final_score": 0.5366,
+                    "passed_threshold": true
+                  },
+                  {
+                    "document_id": "api_limits",
+                    "version": 2,
+                    "chunk_id": "api_limits_v2_0",
+                    "scope": "public",
+                    "status": "current",
+                    "vector_similarity": 0.535,
+                    "lexical_score": 0.2,
+                    "final_score": 0.535,
+                    "passed_threshold": true
+                  }
+                ],
+                "filtered_non_public_notes": []
+              }
+            }
+          }
+        ],
+        "memory_retrieved": [],
+        "context_composition": {
+          "history_kept": 0,
+          "history_dropped": 0,
+          "memory_kept": [],
+          "memory_dropped": 0,
+          "documents_included": [
+            "storage_quota_v1",
+            "upload_limits_v2",
+            "deleted_retention_v2",
+            "api_limits_v2"
+          ],
+          "tokens_est": 1478,
+          "max_context_tokens": 6000
+        },
+        "total_prompt_tokens": 8423,
+        "total_completion_tokens": 96,
+        "status": "completed",
+        "final_text": "На тарифе **Team** максимальный размер одного файла составляет **1024 МиБ**. Файл размером 1025 МиБ не сможет быть загружен. [upload_limits v2]",
+        "ttft_ms": 4822.9,
+        "total_duration_ms": 5871.3,
+        "estimated_cost": 0.412238
+      }
+    }
+  ]
+}

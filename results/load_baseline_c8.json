@@ -1,0 +1,75 @@
+{
+  "summary": {
+    "preset": "baseline",
+    "config_version": "baseline-v1.0",
+    "concurrency": 8,
+    "requests": 10,
+    "completed": 10,
+    "error_rate": 0.0,
+    "median_ttft_ms": 4370.0,
+    "median_total_duration_ms": 6463.4,
+    "wall_time_sec": 16.39
+  },
+  "records": [
+    {
+      "status": "completed",
+      "ttft_ms": 4865.0,
+      "total_duration_ms": 5545.6,
+      "estimated_cost": 0.401595
+    },
+    {
+      "status": "completed",
+      "ttft_ms": 5133.7,
+      "total_duration_ms": 6463.8,
+      "estimated_cost": 0.362136
+    },
+    {
+      "status": "completed",
+      "ttft_ms": 4283.6,
+      "total_duration_ms": 6462.9,
+      "estimated_cost": 0.363586
+    },
+    {
+      "status": "completed",
+      "ttft_ms": 4456.3,
+      "total_duration_ms": 6600.3,
+      "estimated_cost": 0.401417
+    },
+    {
+      "status": "completed",
+      "ttft_ms": 4124.0,
+      "total_duration_ms": 6731.7,
+      "estimated_cost": 0.400117
+    },
+    {
+      "status": "completed",
+      "ttft_ms": 4576.4,
+      "total_duration_ms": 5240.8,
+      "estimated_cost": 0.401788
+    },
+    {
+      "status": "completed",
+      "ttft_ms": 14951.2,
+      "total_duration_ms": 16385.8,
+      "estimated_cost": 0.362512
+    },
+    {
+      "status": "completed",
+      "ttft_ms": 4115.2,
+      "total_duration_ms": 5241.8,
+      "estimated_cost": 0.363167
+    },
+    {
+      "status": "completed",
+      "ttft_ms": 4088.6,
+      "total_duration_ms": 5795.3,
+      "estimated_cost": 0.401524
+    },
+    {
+      "status": "completed",
+      "ttft_ms": 3081.2,
+      "total_duration_ms": 9059.1,
+      "estimated_cost": 0.400407
+    }
+  ]
+}

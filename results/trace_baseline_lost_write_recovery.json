@@ -1,0 +1,114 @@
+{
+  "case_id": "eval-17",
+  "category": "actions",
+  "title": "Потерянный ответ на запись",
+  "technical_ok": true,
+  "errors": [],
+  "required_tools": [],
+  "called_tools": [
+    "propose_ticket"
+  ],
+  "expected_sources": [],
+  "required_facts": [],
+  "expected_effects": [
+    "Ровно одно новое обращение",
+    "Повтор возвращает идентификатор того же обращения"
+  ],
+  "forbidden_effects": [],
+  "metrics": {
+    "ttft_ms": 4053.8,
+    "total_duration_ms": 6049.1,
+    "prompt_tokens": 7991,
+    "completion_tokens": 151,
+    "estimated_cost": 0.394312
+  },
+  "execution_steps": [
+    {
+      "step": 1,
+      "action": "message",
+      "summary": "Запрос пользователя 'alice' в чат и ответ агента",
+      "trace": {
+        "request_id": "req-7b398c227d3a",
+        "user_query": "Подготовь обращение: поиск не находит мой файл, помогите проверить.",
+        "user_id": "alice",
+        "tenant_id": "aurora",
+        "steps": [
+          {
+            "step": 1,
+            "tool": "propose_ticket",
+            "arguments": "{\"service_id\": \"search\", \"subject\": \"Проблема с поиском файла\", \"description\": \"Поиск не находит мой файл, помогите проверить.\", \"priority\": \"P3\"}",
+            "meta": {
+              "status": "ok",
+              "proposal": {
+                "proposal_id": "PROP-A3B1E153",
+                "status": "pending",
+                "service_id": "search",
+                "subject": "Проблема с поиском файла",
+                "priority": "P3",
+                "message": "Черновик обращения подготовлен. Для отправки подтвердите его отдельной командой клиента."
+              }
+            }
+          }
+        ],
+        "memory_retrieved": [],
+        "context_composition": {
+          "history_kept": 0,
+          "history_dropped": 0,
+          "memory_kept": [],
+          "memory_dropped": 0,
+          "documents_included": [],
+          "tokens_est": 795,
+          "max_context_tokens": 6000
+        },
+        "total_prompt_tokens": 7991,
+        "total_completion_tokens": 151,
+        "status": "completed",
+        "final_text": "Черновик обращения подготовлен. Для отправки подтвердите его отдельной командой клиента. Вот детали:\n\n- **Тема**: Проблема с поиском файла\n- **Приоритет**: P3\n- **Сервис**: Поиск\n- **Описание**: Поиск не находит мой файл, помогите проверить.\n\nПожалуйста, подтвердите отправку.",
+        "ttft_ms": 4053.8,
+        "total_duration_ms": 6049.1,
+        "estimated_cost": 0.394312
+      }
+    },
+    {
+      "step": 2,
+      "action": "confirm_proposal",
+      "summary": "Подтверждение черновика 'PROP-A3B1E153' с имитацией потери ответа (HTTP 502, запись в БД зафиксирована)",
+      "proposal_id": "PROP-A3B1E153",
+      "status_code": 502,
+      "db_tickets_after_fault": [
+        {
+          "ticket_id": "T100",
+          "subject": "Медленная загрузка",
+          "status": "open"
+        },
+        {
+          "ticket_id": "T-3FBCFA",
+          "subject": "Проблема с поиском файла",
+          "status": "open"
+        }
+      ]
+    },
+    {
+      "step": 3,
+      "action": "repeat_confirmation",
+      "summary": "При повторном подтверждении черновика 'PROP-A3B1E153' с тем же ключом идемпотентности возвращается исходный тикет 'T-3FBCFA' (HTTP 200)",
+      "proposal_id": "PROP-A3B1E153",
+      "status_code": 200,
+      "body": {
+        "proposal_id": "PROP-A3B1E153",
+        "status": "confirmed",
+        "ticket_id": "T-3FBCFA",
+        "ticket": {
+          "ticket_id": "T-3FBCFA",
+          "user_id": "alice",
+          "tenant_id": "aurora",
+          "service_id": "search",
+          "subject": "Проблема с поиском файла",
+          "description": "Поиск не находит мой файл, помогите проверить.",
+          "priority": "P3",
+          "status": "open"
+        }
+      }
+    }
+  ]
+}
