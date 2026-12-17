@@ -1,6 +1,6 @@
 # Домашнее задание № 3
 
-## Отчёт:
+## Отчёт: https://github.com/rinaptt/nimbus-support-hw3/blob/main/reports/REPORT.md
 
 ## Структура проекта
 
