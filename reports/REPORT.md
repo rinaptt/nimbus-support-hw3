@@ -37,7 +37,7 @@
 |---                   |---                    |---                                                                                               |
 | `LLM_BASE_URL`       | `<base-url>`          | Базовый URL OpenAI-совместимого API провайдера LLM                                               |
 | `LLM_API_KEY`        | `<your-api-key>`      | API-ключ для аутентификации запросов к провайдеру LLM                                            |
-| `CONFIG`        | `baseline`            | Имя активной конфигурации (`baseline` или `candidate`)                                           |
+| `CONFIG`        | `baseline`            | Активная конфигурация (`baseline` или `candidate`)                                           |
 | `POSTGRES_PORT`      | `5434`                | Порт PostgreSQL на хосте для подключения и отладки                                               |
 | `DOMAIN_PORT`        | `8001`                | Порт (внешний и внутренний) сервиса предметной области (`domain`)                                       |
 | `AGENT_PORT`         | `8000`                | Порт (внешний и внутренний) сервиса агента (`agent`)                                             |
@@ -51,6 +51,21 @@
 
 ### Команды запуска и оценки
 
+1. Склонируйте репозиторий по SSH/HTTPS:
+```sh
+# SSH
+git clone git@github.com:rinaptt/nimbus-support-hw3.git
+
+# HTTPS
+git clone https://github.com/rinaptt/nimbus-support-hw3.git
+```
+
+2. Перейдите в директорию с проектом:
+```sh
+cd nimbus-support-hw3/
+```
+
+3. Запустите команды из Makefile:
 ```sh
 # 1. Создание .env-файла
 # Для работы с настоящей моделью нужно задать `LLM_BASE_URL` и `LLM_API_KEY`; остальные переменные можно не менять
@@ -69,10 +84,12 @@ make health
 make seed
 
 # 5. Запуск 12-ти оценочных сценариев для обеих конфигураций (baseline, candidate)
+# Нужен доступ к LLM
 make eval CONFIG=baseline
 make eval CONFIG=candidate
 
 # 6. Нагрузочное тестирование выбранной конфигурации (CONFIG=baseline/candidate, CONCURRENCY=1/4/8)
+# Нужен доступ к LLM
 make load CONFIG=baseline CONCURRENCY=1
 make load CONFIG=baseline CONCURRENCY=4
 make load CONFIG=baseline CONCURRENCY=8
@@ -215,7 +232,7 @@ make test
 
 Для запуска тестов используется отдельный Compose-проект `nimbusdesk-contract`. Тесты проверяют права доступа, потерю ответа после записи тикета, переиндексацию, память, инструменты (несуществующий инструмент / неверные  поля), одновременные запросы в одном диалоге, создание и подтверждение черновика; для каждого теста в `tests/test_contracts.py` приведены комментарии.
 
-**Демонстрация клиента**
+**Демонстрация клиента** (нужен доступ к настоящей модели: `LLM_BASE_URL` и `LLM_API_KEY` в `.env`)
 
 Для демонстрации использовались команды, указанные в `README.md` условия домашнего задания (ещё добавлены проверки № 5, 9):
 
