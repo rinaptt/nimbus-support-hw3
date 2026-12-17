@@ -1,0 +1,13 @@
+llm:
+  name: "qwen/qwen-2.5-72b-instruct"
+  temperature: 0.0
+  max_tokens_output: 1024
+  timeout_sec: 15.0
+  max_retries: 4
+  # Selectel AI-Router, RUB, date: 14.12.2026
+  price_input_per_1m: 48.33
+  price_output_per_1m: 53.69
+
+embedding:
+  model: "sentence-transformers/paraphrase-multilingual-mpnet-base-v2"
+  dim: 768

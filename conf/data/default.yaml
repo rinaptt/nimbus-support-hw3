@@ -1,0 +1,4 @@
+knowledge_path: "data/knowledge.jsonl"
+service_state_path: "data/service_state.json"
+eval_cases_path: "data/cases_eval.jsonl"
+index_version: "idx-v1.0"

@@ -1,0 +1,8 @@
+budgets:
+  max_agent_steps: 5
+  max_tool_calls: 4
+  max_context_tokens: 6000
+  max_total_output_tokens: 1500
+  request_timeout_sec: 45.0
+  max_concurrency_per_session: 1
+  max_global_concurrency: 10

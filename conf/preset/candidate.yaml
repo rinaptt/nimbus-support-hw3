@@ -1,0 +1,6 @@
+# @package _global_
+preset_name: "candidate"
+config_version: "candidate-v1.0"
+retrieval:
+  rag:
+    lexical_weight: 0.35

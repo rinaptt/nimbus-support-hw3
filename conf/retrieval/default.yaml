@@ -1,0 +1,10 @@
+rag:
+  chunk_size: 800
+  chunk_overlap: 100
+  top_k: 4
+  candidate_pool_k: 10
+  similarity_threshold: 0.35
+  lexical_weight: 0.0
+
+memory:
+  top_k: 3

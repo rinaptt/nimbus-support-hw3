@@ -1,0 +1,13 @@
+defaults:
+  - data: default
+  - model: default
+  - retrieval: default
+  - runtime: default
+  - evaluation: default
+  - preset: baseline
+  - _self_
+
+prompts:
+  system: "prompts/system.md"
+
+tools_schema_path: "nimbus/core/tools.json"

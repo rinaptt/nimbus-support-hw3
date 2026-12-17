@@ -1,0 +1,6 @@
+# @package _global_
+preset_name: "baseline"
+config_version: "baseline-v1.0"
+retrieval:
+  rag:
+    lexical_weight: 0.0
